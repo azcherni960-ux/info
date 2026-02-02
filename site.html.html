@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+    
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'VT323', monospace;
+}
+
+body {
+    background: black;
+    color: #00ff00;
+    height: 100vh;
+    overflow: hidden;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 460px;
+    margin: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 2px solid #00ff00;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 0 20px #00ff00;
+    background: rgba(0,0,0,0.9);
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 12px #00ff00;
+}
+
+.question {
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-around;
+}
+
+button {
+    background: black;
+    color: #00ff00;
+    border: 2px solid #00ff00;
+    padding: 12px 28px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00ff00;
+    color: black;
+    box-shadow: 0 0 15px #00ff00;
+}
+
+#result {
+    display: none;
+    animation: glitch 0.4s infinite;
+}
+
+#result img {
+    width: 100%;
+    margin-top: 15px;
+    border: 2px solid #00ff00;
+}
+
+#status {
+    font-size: 28px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px #00ff00;
+}
+
+@keyframes glitch {
+    0% { transform: translate(0); }
+    25% { transform: translate(-2px, 2px); }
+    50% { transform: translate(2px, -2px); }
+    75% { transform: translate(-2px, -2px); }
+    100% { transform: translate(0); }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+    <h1>INFORMATICA 2K27 LM1</h1>
+
+    <div id="form">
+        <p class="question" id="typing"></p>
+        <div class="buttons">
+            <button onclick="showYes()">Yes</button>
+            <button onclick="showNo()">No</button>
+        </div>
+    </div>
+
+    <div id="result">
+        <p id="status"></p>
+        <img id="resultImage" src="">
+    </div>
+</div>
+
+<script>
+/* TYPING EFFECT */
+const text = "Are you one of us ?";
+let i = 0;
+function typeText() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeText, 90);
+    }
+}
+typeText();
+
+/* YES */
+function showYes() {
+    document.getElementById("form").style.display = "none";
+    document.getElementById("result").style.display = "block";
+    document.getElementById("status").innerText = "ACCESS GRANTED: BE READY FOR THE SHOW";
+    document.getElementById("resultImage").src = "hacker.png";
+}
+
+/* NO */
+function showNo() {
+    document.getElementById("form").style.display = "none";
+    document.getElementById("result").style.display = "block";
+    document.getElementById("status").innerText = "ACCESS DENIED:GET THE FUCK OUT OF HERE";
+    document.getElementById("resultImage").style.backgroundColor = "black";
+    document.getElementById("resultImage").src = "no.jpg";
+}
+
+/* MATRIX EFFECT */
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "01";
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+const drops = Array(Math.floor(columns)).fill(1);
+
+function drawMatrix() {
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = "#00ff00";
+    ctx.font = fontSize + "px VT323";
+
+    drops.forEach((y, i) => {
+        const text = letters[Math.floor(Math.random()*letters.length)];
+        ctx.fillText(text, i*fontSize, y*fontSize);
+        if (y*fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+    });
+}
+setInterval(drawMatrix, 35);
+</script>
+</body>
+</html>
